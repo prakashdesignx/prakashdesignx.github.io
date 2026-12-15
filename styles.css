@@ -194,6 +194,8 @@ h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 
 /* Work index: big editorial list + floating full-page preview */
 .section-sub { margin-top: 16px; color: var(--body); font-size: 17px; }
+.hint-touch { display: none; }
+@media (hover: none), (max-width: 900px) { .hint-hover { display: none; } .hint-touch { display: inline; } }
 .work-index { list-style: none; border-top: 1px solid var(--hairline); }
 .work-row {
   position: relative;
