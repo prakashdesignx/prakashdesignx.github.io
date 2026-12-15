@@ -66,12 +66,14 @@ function initThemeToggle() {
     const y = top + height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
-    document.startViewTransition(apply).ready.then(() => {
+    const vt = document.startViewTransition(apply);
+    vt.finished.catch(() => {});
+    vt.ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
         { duration: 800, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
       );
-    });
+    }).catch(() => {});
   });
 }
 
@@ -120,10 +122,32 @@ function initReveal() {
 function initParticles() {
   const hero = document.querySelector(".hero");
   const title = hero && hero.querySelector(".display-xl");
-  if (!title || window.matchMedia("(max-width: 734px)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+  if (!title) return () => {};
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
   const phrases = (title.dataset.phrases || title.textContent).split("|").map((p) => p.trim()).filter(Boolean);
+
+  // Phones: no dot canvas (lighter on battery) — the plain word wipes to the next one with the same left-to-right motion
+  if (window.matchMedia("(max-width: 734px)").matches) {
+    if (phrases.length < 2) return () => {};
+    let i = 0;
+    const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
+    const wipe = setInterval(() => {
+      if (document.hidden) return;
+      title.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 0 100%)" }], { duration: 380, easing: ease, fill: "forwards" })
+        .finished.then(() => {
+          i = (i + 1) % phrases.length;
+          title.textContent = phrases[i];
+          return title.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 520, easing: ease, fill: "forwards" }).finished;
+        })
+        .catch(() => {});
+    }, 3600);
+    return () => {
+      clearInterval(wipe);
+      title.getAnimations().forEach((a) => a.cancel());
+      title.textContent = phrases[0];
+    };
+  }
+
   const cfg = { step: 4, dot: 1.6, repelRadius: 90, repelStrength: 28, spring: 0.18, damping: 0.72, hold: 3600 };
   const canvas = document.createElement("canvas");
   canvas.className = "hero-particles";
@@ -131,6 +155,7 @@ function initParticles() {
   title.insertAdjacentElement("afterend", canvas);
   hero.classList.add("has-particles");
   const ctx = canvas.getContext("2d");
+  const ac = new AbortController(), sig = { signal: ac.signal };
 
   let particles = [], targets = [], current = 0, w = 0, h = 0, timer = null;
   let mx = -9999, my = -9999, raf = null, visible = true;
@@ -284,22 +309,29 @@ function initParticles() {
     const b = canvas.getBoundingClientRect();
     mx = (e.clientX - b.left) * (b.width ? w / b.width : 1);
     my = (e.clientY - b.top) * (b.height ? h / b.height : 1);
-  }, { passive: true });
-  hero.addEventListener("mouseleave", () => { mx = my = -9999; });
+  }, { passive: true, signal: ac.signal });
+  hero.addEventListener("mouseleave", () => { mx = my = -9999; }, sig);
 
-  new IntersectionObserver(([e]) => {
+  const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (visible) start();
-  }).observe(hero);
+  });
+  io.observe(hero);
 
   window.addEventListener("themechange", () => {
     color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
     isLight = document.body.classList.contains("light-mode");
-  });
+  }, sig);
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 180); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 180); }, sig);
 
   build();
+  return () => {
+    ac.abort(); io.disconnect(); clearTimeout(rt); clearInterval(timer);
+    if (raf) cancelAnimationFrame(raf);
+    visible = false; raf = 1;
+    canvas.remove(); hero.classList.remove("has-particles");
+  };
 }
 
 // Work index: a floating browser window follows the cursor and scrolls the hovered site's full page once
@@ -311,8 +343,13 @@ function initWorkPreview() {
   const imgs = {};
   preview.querySelectorAll("img[data-key]").forEach((img) => (imgs[img.dataset.key] = img));
 
-  // Hover previews only exist on mouse devices; phones use the small inline thumbnails instead
-  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  // Hover previews only exist on mouse devices; phones use the small inline thumbnails instead.
+  // If the page opened in a phone view (e.g. browser dev tools), set up once a mouse becomes available.
+  const hoverMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!hoverMQ.matches) {
+    hoverMQ.addEventListener("change", (e) => { if (e.matches) initWorkPreview(); }, { once: true });
+    return;
+  }
 
   // Load the tall screenshots only when the section gets close
   const load = () => Object.values(imgs).forEach((img) => { if (!img.getAttribute("src")) img.src = img.dataset.src; });
@@ -408,7 +445,8 @@ function initWorkPreview() {
 // Hero background: a dot grid that drifts in a slow wave and parts around the cursor
 function initDotField() {
   const hero = document.querySelector(".hero");
-  if (!hero || window.matchMedia("(max-width: 734px)").matches) return;
+  if (!hero) return () => {};
+  const ac = new AbortController(), sig = { signal: ac.signal };
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const cfg = { gap: 26, size: 2.3, radius: 150, push: 59, wave: 3, speed: 1.1, glow: 0.55, grow: 1.8 };
@@ -477,20 +515,28 @@ function initDotField() {
     const b = hero.getBoundingClientRect();
     mx = e.clientX - b.left; my = e.clientY - b.top;
     if (reduce) start();
-  }, { passive: true });
-  hero.addEventListener("mouseleave", () => { mx = my = -9999; if (reduce) start(); });
+  }, { passive: true, signal: ac.signal });
+  hero.addEventListener("mouseleave", () => { mx = my = -9999; if (reduce) start(); }, sig);
 
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(hero);
-  document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) start(); });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+  io.observe(hero);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) start(); }, sig);
   window.addEventListener("themechange", () => {
     color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
     if (reduce) start();
-  });
+  }, sig);
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); start(); }, 150); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); start(); }, 150); }, sig);
 
   size();
   start();
+  // Undo everything (used when the screen crosses the phone breakpoint)
+  return () => {
+    ac.abort(); io.disconnect(); clearTimeout(rt);
+    if (raf) cancelAnimationFrame(raf);
+    raf = 1; // block restarts from pending callbacks
+    canvas.remove(); hero.classList.remove("has-field");
+  };
 }
 
 // Header name: glide all the way down to the contact section and footer
@@ -514,6 +560,18 @@ function initToTop() {
   });
 }
 
+// Hero animations differ for phones and larger screens; switch live when the window crosses the breakpoint
+function initHero() {
+  const mq = window.matchMedia("(max-width: 734px)");
+  let stops = [];
+  const run = () => {
+    stops.forEach((stop) => stop());
+    stops = mq.matches ? [initParticles()] : [initDotField(), initParticles()];
+  };
+  run();
+  mq.addEventListener("change", run);
+}
+
 initHeader();
 initMenu();
 initLogoLink();
@@ -522,5 +580,4 @@ initWorkPreview();
 initThemeToggle();
 initCopyEmail();
 initReveal();
-initDotField();
-initParticles();
+initHero();
