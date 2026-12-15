@@ -112,7 +112,7 @@ function initReveal() {
   items.forEach((el) => io.observe(el));
 }
 
-// Hero: the title redrawn as dots that move away from the cursor and spring back
+// Hero: the title redrawn as round dots that move away from the cursor and spring back
 function initParticles() {
   const hero = document.querySelector(".hero");
   const title = hero && hero.querySelector(".display-xl");
@@ -127,7 +127,7 @@ function initParticles() {
   hero.classList.add("has-particles");
   const ctx = canvas.getContext("2d");
 
-  let particles = [], w = 0, h = 0, dpr = 1;
+  let particles = [], w = 0, h = 0;
   let mx = -9999, my = -9999, raf = null, visible = true;
   let color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
 
@@ -137,40 +137,42 @@ function initParticles() {
     }
     const style = getComputedStyle(title);
     const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const tracking = parseFloat(style.letterSpacing) || 0;
     const text = title.textContent.trim();
     const m = document.createElement("canvas").getContext("2d");
     m.font = font;
     const met = m.measureText(text);
     const asc = met.actualBoundingBoxAscent || parseFloat(style.fontSize) * 0.8;
     const desc = met.actualBoundingBoxDescent || parseFloat(style.fontSize) * 0.2;
-    const pad = 20;
-    w = Math.min(Math.ceil(met.width) + pad * 2, hero.clientWidth - 32);
-    h = Math.ceil(asc + desc) + pad * 2;
-    dpr = window.devicePixelRatio || 1;
+    w = Math.ceil(met.width + tracking * (text.length - 1));
+    h = Math.ceil(asc + desc);
+    const dpr = window.devicePixelRatio || 1;
 
-    // Draw text offscreen, then sample filled pixels on a grid
+    // Draw the text letter by letter (to honour tracking), then sample filled pixels on a grid
     const off = document.createElement("canvas");
     off.width = w; off.height = h;
     const o = off.getContext("2d");
     o.font = font;
     o.textBaseline = "alphabetic";
-    o.fillStyle = "#000";
-    const scale = Math.min(1, (w - pad * 2) / met.width);
-    o.save();
-    o.translate(pad, pad + asc * scale);
-    o.scale(scale, scale);
-    o.fillText(text, 0, 0);
-    o.restore();
+    o.fillStyle = "#fff";
+    let x = 0;
+    for (const ch of text) { o.fillText(ch, x, asc); x += o.measureText(ch).width + tracking; }
     const data = o.getImageData(0, 0, w, h).data;
 
     particles = [];
     for (let y = 0; y < h; y += cfg.step) {
       for (let x = 0; x < w; x += cfg.step) {
-        if (data[(y * w + x) * 4 + 3] > 128) particles.push({ hx: x, hy: y, x, y, vx: 0, vy: 0 });
+        if (data[(y * w + x) * 4 + 3] > 128) {
+          particles.push({ hx: x, hy: y, x: x + (Math.random() - 0.5) * 2, y: y + (Math.random() - 0.5) * 2, vx: 0, vy: 0 });
+        }
       }
     }
+    // Shrink to fit narrow screens, keeping the dot grid intact
+    const maxW = Math.max(0, hero.clientWidth - 32);
+    const showW = w > maxW ? maxW : w;
+    canvas.style.width = showW + "px";
+    canvas.style.height = Math.round(h * (showW / w)) + "px";
     canvas.width = w * dpr; canvas.height = h * dpr;
-    canvas.style.width = w + "px"; canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     start();
   }
@@ -178,30 +180,32 @@ function initParticles() {
   function tick() {
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = color;
-    const R = cfg.repelRadius, R2 = R * R;
+    const R = cfg.repelRadius, R2 = R * R, r = cfg.dot / 2;
     for (const p of particles) {
+      let tx = p.hx, ty = p.hy;
       const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-      if (d2 < R2 && d2 > 0.01) {
-        const d = Math.sqrt(d2), f = (1 - d / R) * cfg.repelStrength;
-        p.vx += (dx / d) * f * 0.1;
-        p.vy += (dy / d) * f * 0.1;
+      if (d2 < R2 && d2 > 0.0001) {
+        const d = Math.sqrt(d2), f = (R - d) / R, push = f * f * cfg.repelStrength;
+        tx += (dx / d) * push;
+        ty += (dy / d) * push;
       }
-      p.vx += (p.hx - p.x) * cfg.spring;
-      p.vy += (p.hy - p.y) * cfg.spring;
-      p.vx *= cfg.damping; p.vy *= cfg.damping;
+      p.vx = (p.vx + (tx - p.x) * cfg.spring) * cfg.damping;
+      p.vy = (p.vy + (ty - p.y) * cfg.spring) * cfg.damping;
       p.x += p.vx; p.y += p.vy;
-      ctx.fillRect(p.x, p.y, cfg.dot, cfg.dot);
+      ctx.beginPath();
+      ctx.arc(p.x + r, p.y + r, r, 0, Math.PI * 2);
+      ctx.fill();
     }
     raf = visible ? requestAnimationFrame(tick) : null;
   }
   function start() { if (!raf && visible) raf = requestAnimationFrame(tick); }
 
-  canvas.addEventListener("mousemove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    mx = (e.clientX - r.left) * (w / r.width);
-    my = (e.clientY - r.top) * (h / r.height);
-  });
-  canvas.addEventListener("mouseleave", () => { mx = my = -9999; });
+  hero.addEventListener("mousemove", (e) => {
+    const b = canvas.getBoundingClientRect();
+    mx = (e.clientX - b.left) * (b.width ? w / b.width : 1);
+    my = (e.clientY - b.top) * (b.height ? h / b.height : 1);
+  }, { passive: true });
+  hero.addEventListener("mouseleave", () => { mx = my = -9999; });
 
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
@@ -212,7 +216,7 @@ function initParticles() {
     color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
   });
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 180); });
 
   build();
 }
@@ -310,10 +314,91 @@ function initWorkPreview() {
   });
 }
 
+// Hero background: a dot grid that drifts in a slow wave and parts around the cursor
+function initDotField() {
+  const hero = document.querySelector(".hero");
+  if (!hero || window.matchMedia("(max-width: 734px)").matches) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const cfg = { gap: 26, size: 2.3, radius: 150, push: 59, wave: 3, speed: 1.1, glow: 0.55, grow: 1.8 };
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-field";
+  canvas.setAttribute("aria-hidden", "true");
+  hero.prepend(canvas);
+  hero.classList.add("has-field");
+  const ctx = canvas.getContext("2d");
+
+  let w = 0, h = 0, cols = 0, rows = 0, mx = -9999, my = -9999, raf = null, visible = true;
+  let color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    w = hero.clientWidth; h = hero.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / cfg.gap) + 1;
+    rows = Math.ceil(h / cfg.gap) + 1;
+  }
+
+  function draw(time) {
+    const t = reduce ? 0 : time * 0.001 * cfg.speed;
+    const R2 = cfg.radius * cfg.radius;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = color;
+    for (let r = 0; r < rows; r++) {
+      const y = r * cfg.gap;
+      for (let c = 0; c < cols; c++) {
+        const x = c * cfg.gap;
+        let px = x + Math.sin(x * 0.01 + y * 0.005 - t * 0.6) * cfg.wave;
+        let py = y + Math.cos(y * 0.009 + x * 0.004 - t * 0.5) * cfg.wave;
+        let a = 0.35 + Math.sin(x * 0.006 + y * 0.004 - t * 0.4) * 0.12;
+        let s = cfg.size;
+        const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2) {
+          const d = Math.sqrt(d2) || 0.001, k = Math.pow(1 - d / cfg.radius, 3);
+          px += (dx / d) * k * cfg.push;
+          py += (dy / d) * k * cfg.push;
+          a += k * cfg.glow;
+          s += k * cfg.grow;
+        }
+        ctx.globalAlpha = Math.min(1, Math.max(0.15, a));
+        ctx.beginPath();
+        ctx.arc(px, py, s / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    raf = visible && !reduce ? requestAnimationFrame(draw) : null;
+  }
+  const start = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+    hero.addEventListener("mousemove", (e) => {
+    // Over the title, only the title's own dots react; the background stays put
+    if (e.target.closest(".hero-particles, .hero-sub")) return;
+    const b = hero.getBoundingClientRect();
+    mx = e.clientX - b.left; my = e.clientY - b.top;
+    if (reduce) start();
+  }, { passive: true });
+  hero.addEventListener("mouseleave", () => { mx = my = -9999; if (reduce) start(); });
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(hero);
+  document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) start(); });
+  window.addEventListener("themechange", () => {
+    color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
+    if (reduce) start();
+  });
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { size(); start(); }, 150); });
+
+  size();
+  start();
+}
+
 initHeader();
 initMenu();
 initWorkPreview();
 initThemeToggle();
 initCopyEmail();
 initReveal();
+initDotField();
 initParticles();
