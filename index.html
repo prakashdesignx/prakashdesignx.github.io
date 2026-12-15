@@ -4,9 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prakash Kumar — AI-Driven Designer</title>
-  <meta name="description" content="Prakash Kumar — Senior Visual Designer at Zoho. Product UX, web UX and AI-driven design.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Prakash Kumar — Senior Visual Designer at Zoho. Product UI, conversion-focused websites, A/B testing and AI-driven design for 20+ SaaS products.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prakashdesignx.github.io/">
+  <meta property="og:title" content="Prakash Kumar — Senior Visual Designer">
+  <meta property="og:description" content="Product UI, conversion-focused websites and AI-driven design for 20+ SaaS products at Zoho.">
+  <meta property="og:image" content="https://prakashdesignx.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://prakashdesignx.github.io/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,7 +34,7 @@
       <span>Menu</span>
     </button>
 
-    <a href="#hero" class="header-logo">Prakash Kumar</a>
+    <a href="#contact" class="header-logo" aria-label="Prakash Kumar — jump to contact"><span class="logo-roll" aria-hidden="true"><span>Prakash Kumar</span><span>Let's talk ↓</span></span></a>
 
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light mode">
       <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -35,191 +48,186 @@
 
     <div class="header-dropdown" id="headerDropdown">
       <a href="#work" class="header-dropdown-item">Work</a>
-      <a href="#ai" class="header-dropdown-item">AI Workflow</a>
+      <a href="#growth" class="header-dropdown-item">Growth &amp; A/B testing</a>
+      <a href="#product" class="header-dropdown-item">Product &amp; systems</a>
+      <a href="#global" class="header-dropdown-item">Global campaigns</a>
+      <a href="#ai" class="header-dropdown-item">AI workflow</a>
+      <a href="#built" class="header-dropdown-item">How I built this</a>
       <a href="#experience" class="header-dropdown-item">Experience</a>
-      <a href="#mentorship" class="header-dropdown-item">Mentorship</a>
       <a href="#contact" class="header-dropdown-item">Contact</a>
+      <a href="https://www.linkedin.com/in/prakashrioo/" class="header-dropdown-item" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
   </nav>
 
   <main>
     <!-- Hero: dot grid + particle text that moves away from the cursor -->
     <section class="hero" id="hero">
-      <h1 class="display-xl">Design with AI</h1>
-      <p class="hero-sub mono">Senior Visual Designer · Product UX · Web UX</p>
-      <div class="scroll-cue mono" aria-hidden="true">Scroll</div>
+      <p class="hero-kicker" aria-hidden="true">Human craft, AI speed —</p>
+      <h1 class="display-xl" data-phrases="Designed|Tested|Shipped" aria-label="Human craft, AI speed — designed, tested, shipped">Designed</h1>
+      <p class="hero-sub mono">Senior Visual Designer at Zoho · Product UX · Web UX</p>
+      <div class="scroll-cue mono" aria-hidden="true">Scroll<span class="cue-arrows"><i></i><i></i></span></div>
     </section>
 
     <!-- Statement -->
     <section class="statement" id="origin">
-      <p class="reveal">For 9+ years I've designed SaaS products, websites and global campaigns.</p>
-      <p class="reveal">At Zoho, I design websites and product experiences for 20+ products — spanning AI, finance, HR, commerce, customer support and communication.</p>
-      <p class="reveal">I build AI into every step — from research to final pixels — so ideas become polished work, faster.</p>
+      <p class="reveal">I'm Prakash — for 10+ years I've shaped product UI, websites and global campaigns. At Zoho, that's 20+ products — spanning AI, finance, HR, commerce, customer support and communication.</p>
+      <p class="reveal">I don't stop at launch. I read the data — heatmaps, funnels, page speed — and keep improving pages until they perform and convert.</p>
+    </section>
+
+    <!-- Numbers -->
+    <section class="section numbers-wrap" aria-label="At a glance">
+      <div class="numbers">
+        <div class="stat reveal"><b>10+</b><span>Years designing product &amp; web</span></div>
+        <div class="stat reveal"><b>20+</b><span>Zoho products</span></div>
+        <div class="stat reveal"><b>100+</b><span>Landing pages shipped</span></div>
+        <div class="stat reveal"><b>8+</b><span>Global markets</span></div>
+        <div class="stat reveal"><b>4</b><span>Designers mentored</span></div>
+      </div>
     </section>
 
     <!-- Work -->
     <section class="section" id="work">
       <div class="section-header">
         <p class="caption mono">Selected Work · 2021 — Now</p>
-        <h2 class="display-lg">Websites I've designed across the Zoho suite</h2>
-        <p class="section-sub">Eleven live product websites — AI, email, finance, developer platforms. <span class="hint-hover">Hover a name to scroll through the full page.</span><span class="hint-touch">Tap a name to open the live site.</span></p>
+        <h2 class="display-lg">Websites I've designed across<br>the Zoho suite</h2>
+        <p class="section-sub">Designed end-to-end — from scoping to Figma to launch. <span class="hint-hover mono hint">Hover a name to preview</span><span class="hint-touch mono hint">Tap a name to open</span></p>
       </div>
 
       <ol class="work-index" id="workIndex">
         <li>
-          <a class="work-row" href="https://www.zoho.com/mcp/" target="_blank" rel="noopener" data-key="mcp" data-url="zoho.com/mcp">
+          <a class="work-row" href="https://www.zoho.com/en-in/desk/" target="_blank" rel="noopener" data-key="desk" data-url="zoho.com/desk">
             <span class="row-num mono">01</span>
-            <span class="row-name">Zoho MCP</span>
-            <span class="row-tag mono">AI · Agents</span>
-            <span class="row-note">Making business apps agent-ready</span>
+            <span class="row-main"><span class="row-name">Zoho Desk</span></span>
+            <span class="row-tag mono">AI · Support</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/mcp.jpg" alt="" loading="lazy"></span>
+            <span class="row-mobile-shot" aria-hidden="true"><img src="work/thumb/desk.webp" alt="" width="720" height="500" loading="lazy" decoding="async"></span>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="https://www.zoho.com/sprints/" target="_blank" rel="noopener" data-key="sprints" data-url="zoho.com/sprints">
+            <span class="row-num mono">02</span>
+            <span class="row-main"><span class="row-name">Zoho Sprints</span></span>
+            <span class="row-tag mono">Projects</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+            <span class="row-mobile-shot" aria-hidden="true"><img src="work/thumb/sprints.webp" alt="" width="720" height="500" loading="lazy" decoding="async"></span>
           </a>
         </li>
         <li>
           <a class="work-row" href="https://www.zoho.com/mail/" target="_blank" rel="noopener" data-key="mail" data-url="zoho.com/mail">
-            <span class="row-num mono">02</span>
-            <span class="row-name">Zoho Mail</span>
-            <span class="row-tag mono">Product · Email</span>
-            <span class="row-note">Business email for every team</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/mail.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/en-in/desk/" target="_blank" rel="noopener" data-key="desk" data-url="zoho.com/desk">
             <span class="row-num mono">03</span>
-            <span class="row-name">Zoho Desk</span>
-            <span class="row-tag mono">AI · Support</span>
-            <span class="row-note">AI–human help desk</span>
+            <span class="row-main"><span class="row-name">Zoho Mail</span></span>
+            <span class="row-tag mono">Product · Email</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/desk.jpg" alt="" loading="lazy"></span>
+            <span class="row-mobile-shot" aria-hidden="true"><img src="work/thumb/mail.webp" alt="" width="720" height="500" loading="lazy" decoding="async"></span>
           </a>
         </li>
         <li>
           <a class="work-row" href="https://www.zoho.com/recruit/" target="_blank" rel="noopener" data-key="recruit" data-url="zoho.com/recruit">
             <span class="row-num mono">04</span>
-            <span class="row-name">Zoho Recruit</span>
+            <span class="row-main"><span class="row-name">Zoho Recruit</span></span>
             <span class="row-tag mono">AI · Hiring</span>
-            <span class="row-note">AI-powered ATS</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/recruit.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/commerce/" target="_blank" rel="noopener" data-key="commerce" data-url="zoho.com/commerce">
-            <span class="row-num mono">05</span>
-            <span class="row-name">Zoho Commerce</span>
-            <span class="row-tag mono">Ecommerce</span>
-            <span class="row-note">Online store builder</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/commerce.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/en-in/erp/" target="_blank" rel="noopener" data-key="erp" data-url="zoho.com/erp">
-            <span class="row-num mono">06</span>
-            <span class="row-name">Zoho ERP</span>
-            <span class="row-tag mono">Enterprise</span>
-            <span class="row-note">Operations, simplified</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/erp.jpg" alt="" loading="lazy"></span>
+            <span class="row-mobile-shot" aria-hidden="true"><img src="work/thumb/recruit.webp" alt="" width="720" height="500" loading="lazy" decoding="async"></span>
           </a>
         </li>
         <li>
           <a class="work-row" href="https://www.zoho.com/in/books/" target="_blank" rel="noopener" data-key="books" data-url="zoho.com/books">
-            <span class="row-num mono">07</span>
-            <span class="row-name">Zoho Books</span>
+            <span class="row-num mono">05</span>
+            <span class="row-main"><span class="row-name">Zoho Books</span></span>
             <span class="row-tag mono">Finance</span>
-            <span class="row-note">AI GST accounting</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/books.jpg" alt="" loading="lazy"></span>
+            <span class="row-mobile-shot" aria-hidden="true"><img src="work/thumb/books.webp" alt="" width="720" height="500" loading="lazy" decoding="async"></span>
           </a>
         </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/in/payroll/" target="_blank" rel="noopener" data-key="payroll" data-url="zoho.com/payroll">
-            <span class="row-num mono">08</span>
-            <span class="row-name">Zoho Payroll</span>
-            <span class="row-tag mono">Finance</span>
-            <span class="row-note">Payroll for the AI era</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/payroll.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/sprints/" target="_blank" rel="noopener" data-key="sprints" data-url="zoho.com/sprints">
-            <span class="row-num mono">09</span>
-            <span class="row-name">Zoho Sprints</span>
-            <span class="row-tag mono">Projects</span>
-            <span class="row-note">Agile planning</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/sprints.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/cpaas/" target="_blank" rel="noopener" data-key="cpaas" data-url="zoho.com/cpaas">
-            <span class="row-num mono">10</span>
-            <span class="row-name">Zoho CPaaS</span>
-            <span class="row-tag mono">Developers</span>
-            <span class="row-note">Email, SMS, WhatsApp & voice APIs</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/cpaas.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-        <li>
-          <a class="work-row" href="https://www.zoho.com/linkthread/" target="_blank" rel="noopener" data-key="linkthread" data-url="zoho.com/linkthread">
-            <span class="row-num mono">11</span>
-            <span class="row-name">Linkthread</span>
-            <span class="row-tag mono">Social</span>
-            <span class="row-note">Link-in-bio for creators</span>
-            <span class="row-arrow" aria-hidden="true">↗</span>
-            <span class="row-mobile-shot" aria-hidden="true"><img src="work/full/linkthread.jpg" alt="" loading="lazy"></span>
-          </a>
-        </li>
-      </ol>
+        </ol>
+
+      <div class="more-work">
+        <p class="caption mono">More work</p>
+        <div class="more-grid">
+          <a class="more-card" href="https://www.zoho.com/mcp/" target="_blank" rel="noopener"><span class="more-name">Zoho MCP</span><span class="more-tag mono">AI · Agents</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+          <a class="more-card" href="https://www.zoho.com/commerce/" target="_blank" rel="noopener"><span class="more-name">Zoho Commerce</span><span class="more-tag mono">Ecommerce</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+          <a class="more-card" href="https://www.zoho.com/en-in/erp/" target="_blank" rel="noopener"><span class="more-name">Zoho ERP</span><span class="more-tag mono">Enterprise</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+          <a class="more-card" href="https://www.zoho.com/in/payroll/" target="_blank" rel="noopener"><span class="more-name">Zoho Payroll</span><span class="more-tag mono">Finance</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+          <a class="more-card" href="https://www.zoho.com/cpaas/" target="_blank" rel="noopener"><span class="more-name">Zoho CPaaS</span><span class="more-tag mono">Developers</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+          <a class="more-card" href="https://www.zoho.com/linkthread/" target="_blank" rel="noopener"><span class="more-name">Linkthread</span><span class="more-tag mono">Social</span><span class="more-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="work-foot mono">Detailed case studies available on request</p>
+      </div>
 
       <!-- Floating browser preview that follows the cursor and scrolls the whole page once -->
       <div class="work-preview" id="workPreview" aria-hidden="true">
         <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url mono" id="wpUrl">zoho.com</span></div>
         <div class="wp-view">
-          <img src="" data-src="work/full/mcp.jpg" data-key="mcp" alt="">
-          <img src="" data-src="work/full/mail.jpg" data-key="mail" alt="">
-          <img src="" data-src="work/full/desk.jpg" data-key="desk" alt="">
-          <img src="" data-src="work/full/recruit.jpg" data-key="recruit" alt="">
-          <img src="" data-src="work/full/commerce.jpg" data-key="commerce" alt="">
-          <img src="" data-src="work/full/erp.jpg" data-key="erp" alt="">
-          <img src="" data-src="work/full/books.jpg" data-key="books" alt="">
-          <img src="" data-src="work/full/payroll.jpg" data-key="payroll" alt="">
-          <img src="" data-src="work/full/sprints.jpg" data-key="sprints" alt="">
-          <img src="" data-src="work/full/cpaas.jpg" data-key="cpaas" alt="">
-          <img src="" data-src="work/full/linkthread.jpg" data-key="linkthread" alt="">
+          <img src="" data-src="work/full/mail.webp" data-key="mail" alt="">
+          <img src="" data-src="work/full/desk.webp" data-key="desk" alt="">
+          <img src="" data-src="work/full/recruit.webp" data-key="recruit" alt="">
+          <img src="" data-src="work/full/books.webp" data-key="books" alt="">
+          <img src="" data-src="work/full/sprints.webp" data-key="sprints" alt="">
         </div>
         <div class="wp-progress"><b id="wpProgress"></b></div>
       </div>
+    </section>
+
+    <!-- Growth & A/B testing -->
+    <section class="section" id="growth">
+      <div class="section-header">
+        <p class="caption mono">Growth design · Conversion</p>
+        <h2 class="display-lg">Pages designed to convert —<br>and tested to prove it</h2>
+        <p class="section-sub">Study real behaviour. Design the fix. Test it.</p>
+      </div>
+
+      <ul class="tiles"><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5" opacity=".6"/><circle cx="12" cy="12" r="10" opacity=".3"/></svg><span>Heatmaps</span></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M12 7v4"/></svg><span>Scroll depth</span></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="4" rx="1.5"/><rect x="3.5" y="10" width="17" height="4" rx="1.5"/><path d="M3.5 18h9"/></svg><span>Form analytics</span></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Mobile UX</span></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg><span>Page speed</span></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg><span>A/B testing</span></li></ul>
+    </section>
+
+    <!-- Product, systems & accessibility -->
+    <section class="section" id="product">
+      <div class="section-header">
+        <p class="caption mono">Product · Systems · Accessibility</p>
+        <h2 class="display-lg">Beyond websites</h2>
+      </div>
+      <ul class="tiles tiles-3"><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 9v11"/></svg><span>Product UI</span><em class="mono">Zoho Mail &amp; Connect</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Design systems</span><em class="mono">Components · tokens · templates</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 5.5M12 15l3 5.5"/></svg><span>Accessibility</span><em class="mono">WCAG 2.1 AA · Stark</em></li></ul>
+    </section>
+
+    <!-- Global campaigns -->
+    <section class="section" id="global">
+      <div class="section-header">
+        <p class="caption mono">Global campaigns · Events · Social</p>
+        <h2 class="display-lg">One brand, 8+ markets</h2>
+      </div>
+      <ul class="region-pills mono reveal"><li>United States</li><li>United Kingdom</li><li>Europe</li><li>Dubai</li><li>Saudi Arabia</li><li>Africa</li><li>India</li><li>Latin America</li></ul>
+      <ul class="tiles tiles-3"><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Campaigns</span><em class="mono">Localized, on-brand</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Events</span><em class="mono">Zoholics · launches</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><span>Social</span><em class="mono">Every major platform</em></li></ul>
     </section>
 
     <!-- AI workflow -->
     <section class="section" id="ai">
       <div class="section-header">
         <p class="caption mono">AI in my workflow</p>
-        <h2 class="display-lg">More directions, less time, same bar for quality</h2>
+        <h2 class="display-lg">More directions, less time</h2>
+        <p class="section-sub">AI to explore. Hands to refine.</p>
       </div>
-      <div class="ai-grid">
-        <div class="ai-card reveal">
-          <p class="caption mono">01 · Research &amp; copy</p>
-          <h3>Claude · ChatGPT</h3>
-          <p>Research, content structure, UX copy and page messaging.</p>
+      <ul class="tiles tiles-3"><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>Research &amp; copy</span><em class="mono">Claude · ChatGPT</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/></svg><span>Visuals &amp; video</span><em class="mono">Midjourney · Higgsfield · Flow</em></li><li class="reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span>Design &amp; build</span><em class="mono">Figma AI · Framer · Claude Code</em></li></ul>
+    </section>
+
+    <!-- Built with Claude Code -->
+    <section class="section" id="built">
+      <div class="built">
+        <div class="built-copy">
+          <p class="caption mono">Design → Code</p>
+          <h2 class="display-lg">This site is the proof</h2>
+          <p class="section-sub">Designed and built with Claude Code — no template, no framework.</p>
+          <a class="built-link mono" href="https://github.com/prakashdesignx/prakashdesignx.github.io" target="_blank" rel="noopener">View the source on GitHub ↗</a>
         </div>
-        <div class="ai-card reveal">
-          <p class="caption mono">02 · Visuals &amp; video</p>
-          <h3>Midjourney · Higgsfield · Google Flow</h3>
-          <p>Concept imagery, campaign visuals and motion assets.</p>
-        </div>
-        <div class="ai-card reveal">
-          <p class="caption mono">03 · Design &amp; build</p>
-          <h3>Figma AI · Framer · Claude Code</h3>
-          <p>Faster layouts, variations, prototypes — and this website.</p>
-        </div>
+        <figure class="code-win reveal" aria-label="Excerpt from this site's hero animation code">
+          <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url mono">main.js — hero dot field</span></div>
+          <pre><code><span class="k">for</span> (<span class="k">let</span> c = <span class="n">0</span>; c &lt; cols; c++) {
+  <span class="k">const</span> x = c * cfg.gap;
+  <span class="c">// every dot drifts on a slow wave…</span>
+  <span class="k">let</span> px = x + Math.<span class="f">sin</span>(x * <span class="n">0.01</span> + y * <span class="n">0.005</span> - t * <span class="n">0.6</span>) * cfg.wave;
+  <span class="k">let</span> py = y + Math.<span class="f">cos</span>(y * <span class="n">0.009</span> + x * <span class="n">0.004</span> - t * <span class="n">0.5</span>) * cfg.wave;
+  <span class="c">// …and parts around the cursor</span>
+}</code></pre>
+          <figcaption class="mono">HTML · CSS · JS — directed by me, written with Claude Code</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -227,32 +235,42 @@
     <section class="section" id="experience">
       <div class="section-header">
         <p class="caption mono">Experience</p>
-        <h2 class="display-lg">9+ years across product and web</h2>
+        <h2 class="display-lg">10+ years across product and web</h2>
       </div>
-      <ol class="timeline">
-        <li class="reveal">
-          <span class="mono when">2021 — Now</span>
-          <div><h3>Senior Visual Designer · Zoho Corporation</h3>
-          <p>Websites and product experiences for 20+ products — across AI, finance, HR, commerce, customer support and communication. Global campaigns, design system work, mentoring 4 designers.</p></div>
-        </li>
-        <li class="reveal">
-          <span class="mono when">2018 — 2020</span>
-          <div><h3>UI/UX Designer · Finatel Technologies</h3>
-          <p>Cloud food &amp; beverage platform across POS, Mobile POS, Tablet POS and web admin.</p></div>
-        </li>
-        <li class="reveal">
-          <span class="mono when">2017 — 2018</span>
-          <div><h3>UI Designer · NTech Solutions</h3>
-          <p>Online exam-preparation platform: landing page, dashboard and mock tests.</p></div>
-        </li>
-      </ol>
+
+      <div class="xp-now reveal">
+        <div class="xp-head">
+          <span class="mono when">2021 — Present</span>
+          <h3>Senior Visual Designer at Zoho</h3>
+          <p class="xp-sub">Zoho Corporation, Chennai · Joined as Visual Designer, promoted to Senior Visual Designer</p>
+        </div>
+        <ul class="xp-points">
+          <li><b>Product UI</b><span>Lead UI for Zoho Mail and Zoho Connect, from feature inputs and scoping to final screens.</span></li>
+          <li><b>Websites &amp; growth</b><span>100+ conversion-focused landing pages for 20+ products, with A/B-tested variants.</span></li>
+          <li><b>Global campaigns</b><span>Campaigns, events and social for 8+ markets — Zoholics, launches and partner events.</span></li>
+          <li><b>Systems &amp; people</b><span>Design system components and templates, developer handoff and QA, mentoring 4 designers.</span></li>
+        </ul>
+      </div>
+
+      <div class="xp-past reveal">
+        <span class="mono when">2017 — 2020</span>
+        <div>
+          <h3>Across products and industries</h3>
+          <ul class="xp-list">
+            <li><b>UI/UX Designer · Finatel Technologies</b><span>Food &amp; beverage SaaS — POS, mobile, tablet and web admin</span></li>
+            <li><b>UI Designer · NTech Solutions</b><span>Ed-tech — online exam-preparation platform</span></li>
+            <li><b>B.E. Computer Science · ACGCET, Karaikudi</b><span>Alagappa Chettiar Government College of Engineering &amp; Technology</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- Mentorship -->
+    <!-- Community -->
     <section class="section" id="mentorship">
       <div class="section-header">
-        <p class="caption mono">Mentorship</p>
+        <p class="caption mono">Community</p>
         <h2 class="display-lg">Growing the next designers</h2>
+        <p class="section-sub">I volunteer as a design mentor at my college, ACGCET Karaikudi — with a focus on students from low-income backgrounds.</p>
       </div>
       <div class="stats">
         <div class="stat reveal"><b>4</b><span>Designers mentored at Zoho</span></div>
@@ -265,6 +283,7 @@
     <section class="section close" id="contact">
       <p class="caption mono">Contact</p>
       <h2 class="display-lg">Let's build what's next.</h2>
+      <p class="contact-note">Based in Chennai, India · Open to global and remote roles</p>
       <button class="email-display" id="copyEmail" type="button" data-email="prakashui001@gmail.com">
         prakashui001@gmail.com <span class="mono copy-hint" id="copyHint">Click to copy</span>
       </button>
@@ -276,7 +295,13 @@
     </section>
   </main>
 
-  <footer class="site-footer mono">© 2026 Prakash Kumar · Built with Claude Code</footer>
+  <footer class="site-footer mono">
+    <span>© 2026 Prakash Kumar · Designed and built with Claude Code · <a href="https://github.com/prakashdesignx/prakashdesignx.github.io" target="_blank" rel="noopener">View source</a></span>
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Top</span>
+    </button>
+  </footer>
 
   <script src="main.js"></script>
 </body>
