@@ -533,3 +533,6 @@ h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 .header-logo:focus-visible .logo-roll > span { transform: translateY(-100%); }
 .site-header.past-hero .header-logo:hover .logo-roll > span { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .logo-roll > span { transition: none; } }
+
+/* Light mode: quieter background dots so the hero word stands out */
+body.light-mode .hero-field { opacity: 0.35; }

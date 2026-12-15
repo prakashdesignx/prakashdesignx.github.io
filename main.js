@@ -135,6 +135,8 @@ function initParticles() {
   let particles = [], targets = [], current = 0, w = 0, h = 0, timer = null;
   let mx = -9999, my = -9999, raf = null, visible = true;
   let color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
+  // Dark dots on a light page read thinner than light dots on dark, so light mode gets bigger, solid dots
+  let isLight = document.body.classList.contains("light-mode");
 
   // Sample one phrase into dot positions, centred in a w × h box
   function sample(text, font, tracking, asc) {
@@ -224,7 +226,7 @@ function initParticles() {
       scanX = -30 + ease(k) * (w + 60);
       if (k >= 1) scanStart = 0;
     }
-    const R = cfg.repelRadius, R2 = R * R, base = cfg.dot / 2;
+    const R = cfg.repelRadius, R2 = R * R, base = (isLight ? cfg.dot * 1.75 : cfg.dot) / 2;
     const glow = [];
     ctx.beginPath();
     for (const p of particles) {
@@ -252,7 +254,7 @@ function initParticles() {
       ctx.arc(p.x + base, p.y + base, base, 0, Math.PI * 2);
     }
     ctx.fillStyle = color;
-    ctx.globalAlpha = 0.85;
+    ctx.globalAlpha = isLight ? 1 : 0.85;
     ctx.fill();
     if (glow.length) {
       ctx.globalAlpha = 1;
@@ -292,6 +294,7 @@ function initParticles() {
 
   window.addEventListener("themechange", () => {
     color = getComputedStyle(document.body).getPropertyValue("--on-dark").trim() || "#fff";
+    isLight = document.body.classList.contains("light-mode");
   });
   let rt;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 180); });
@@ -342,14 +345,15 @@ function initWorkPreview() {
   function aim(e) {
     const w = preview.offsetWidth, h = preview.offsetHeight, gap = 56;
     const listBox = list.getBoundingClientRect();
-    // Slide with the cursor: from the left resting spot all the way to the screen's right edge.
+    // Slide with the cursor between a left resting spot and the list's right edge.
     // The full range maps onto the hovered project's name — first letter to last letter.
     const name = list.querySelector(".work-row.on .row-name");
     const nb = name ? name.getBoundingClientRect() : listBox;
     // (90% of the width, so the last letter itself reaches the end even with the hover shift)
     const t = Math.max(0, Math.min(1, (e.clientX - nb.left) / Math.max(1, nb.width * 0.9)));
-    const leftX = listBox.right - w - 164;
-    const rightX = innerWidth - w - 16;
+    // Range stays near the content column: no longer runs to the screen edge
+    const leftX = listBox.right - w - 220;
+    const rightX = Math.min(listBox.right - w + 24, innerWidth - w - 24);
     let nx = leftX + (Math.max(leftX, rightX) - leftX) * t;
     let ny = e.clientY - h / 2;
     ny = Math.max(56, Math.min(innerHeight - h - 16, ny));
